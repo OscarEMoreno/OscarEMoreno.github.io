@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscar Moreno, software and electronics engineer</title>
+<meta name="description" content="Oscar Moreno, software and electronics engineer in Spain. AI systems, payments, backends and firmware, with a master's in electronic engineering and two published papers.">
+<link rel="canonical" href="https://oscaremoreno.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oscar Moreno, software and electronics engineer">
+<meta property="og:description" content="AI systems, payment software and electronics.">
+<meta property="og:url" content="https://oscaremoreno.github.io/">
+<meta property="og:image" content="https://oscaremoreno.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232c46d8' d='M2 2h8v8H2zM12 2h8v8h-8zM22 2h8v8h-8zM2 12h8v8H2zM22 12h8v8h-8zM2 22h8v8H2zM12 22h8v8h-8zM22 22h8v8h-8z'/%3E%3Cpath fill='%23d3203f' d='M12 12h8v8h-8z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="learn.js"></script>
+<script type="module" src="study.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <nav aria-label="Main"><b>Oscar Moreno</b>
+    <span><a href="#built">Built</a><a href="#research">Research</a><a href="#jobs">Experience</a><a href="https://github.com/OscarEMoreno">GitHub</a><a href="https://www.linkedin.com/in/oscar-moreno-m">LinkedIn</a></span></nav>
+  <h1>I build AI systems, payment software and electronics.</h1>
+  <p class="intro">I'm a software engineer in Spain and I've been working since 2017. I've written a card processor in C and an AI library in Rust, and led the backend team of a delivery app. I trained as an electronics engineer, so I also design circuit boards and write the firmware that runs on them. I have a master's in the same field and two published papers.</p>
+</header>
+
+<main>
+<section id="built" class="wrap first">
+  <h2>Things I've built</h2>
+
+  <article>
+    <div><h3>A card processor</h3><p class="when">C</p></div>
+    <div><p>I wrote most of a card processor for a US payments company. It speaks ISO 8583, the language of the card networks, and has a fraction of a second to say yes or no to each purchase.</p></div>
+  </article>
+
+  <article>
+    <div><h3>One library for many language models</h3><p class="when">2025, ChiralAI. Rust, Python, gRPC</p></div>
+    <div><p>A Rust core that lets a finance team switch between OpenAI, Anthropic, Google, DeepSeek or a local model without rewriting their code. It sends the requests to remote workers in batches, keeps the answers it already has, and installs from Python with pip. On top of it I built question answering over long company filings.</p></div>
+  </article>
+
+  <article>
+    <div><h3>A coding agent for any model</h3><p class="when">Python. Browser, terminal and headless</p></div>
+    <div>
+      <p>An engine for coding agents that isn't tied to one AI company. The same agent is built to run on Anthropic, OpenAI, Google, DeepSeek or Mistral, or on a model on your own machine, and you can change model in the middle of a conversation.</p>
+      <p>The engine does the work and the model only decides what to do next. It reads and edits code, runs commands in a sandbox, asks before anything risky, hands parts of a job to other agents, and connects to outside tools over MCP. Sessions can run for hours, survive a crash, and be rewound to an earlier point.</p>
+    </div>
+  </article>
+
+  <article>
+    <div><h3>A poker solver with no training</h3><p class="when">Python, Numba</p></div>
+    <div>
+      <p>Most poker AIs are trained for a long time before they can play. This one skips that and works out the hand in front of it, which takes from a second to half a minute on a laptop. I checked its rules against an independent engine and its answers against a second, simpler solver.</p>
+      <p>Here is the idea at its smallest, running now in your browser. Two players start out knowing nothing, and each one shifts towards what it regrets not having done. They teach themselves to bluff:</p>
+      <div class="learn">
+        <canvas id="learn" role="img" aria-label="Two lines, how often one player bluffs and how often the other calls, settling on the values that game theory predicts."></canvas>
+        <p id="learn-says">One player bluffs, the other decides whether to call.</p>
+        <div class="knobs"><label for="bet" id="bet-out">Bet 200% of the pot</label><input id="bet" type="range" min="25" max="300" step="25" value="200"><button id="again" type="button">Again</button></div>
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <div><h3>The backend of a delivery app</h3><p class="when">2021 to 2022, Yummy. Node.js, MongoDB, AWS</p></div>
+    <div><p>I led the backend team of an app with more than a million users: microservices on AWS, new features with the product and design teams, and keeping it all running.</p></div>
+  </article>
+
+  <article>
+    <div><h3>Circuit boards and firmware</h3><p class="when">C, C++, FreeRTOS, ESP, LabVIEW FPGA, Altium Designer</p></div>
+    <div><p>I've taken hardware from the schematic to a working product. For a connected cleaning machine I designed the boards that control the pumps and the battery, and wrote the firmware and its over-the-air updates. Before that I built gas, temperature and humidity sensors that went on sale, a point-of-sale terminal, and an FPGA test bench that simulates the sensors of a diesel engine.</p></div>
+  </article>
+
+  <article>
+    <div><h3>A music engine</h3><p class="when">Python, NumPy, SciPy, Numba</p></div>
+    <div><p>Composes, plays, mixes and masters whole songs from code, with no recordings and no generative audio model. The notes come from rules of harmony, melody and song form. Every instrument is synthesised from oscillators, filters and envelopes, and the mix goes through its own compression, reverb and limiting. It exports the song, the separate tracks and the MIDI, and the same seed always gives the same song.</p></div>
+  </article>
+
+  <div class="small">
+    <div><h3><a href="https://testigo.live">Testigo</a></h3><p class="when">Python, FastAPI, PostgreSQL, MCP</p><p>My current project. It lets the coding agents of a team know what the others are changing, and checks their work before a person approves it.</p></div>
+    <div><h3>A crypto trading system</h3><p class="when">Python, asyncio, WebSockets, PostgreSQL, Docker</p><p>Streams candles, trades and the order book from Binance and places orders. Strategies only send signals. A separate risk layer limits exposure per trade, per pair and in total, and circuit breakers stop it after a bad day. It has a backtester, and after a crash it rebuilds its state from the exchange.</p></div>
+    <div><h3>An image and video studio</h3><p class="when">Python, MLX, Gradio</p><p>Runs diffusion models such as Flux and Wan 2.2 offline on Apple Silicon: text to image, image editing and image to video. Fitting them in 16 GB took quantised weights, tiled VAE decoding, cached text embeddings and a converter that streams the weights instead of loading them whole.</p></div>
+    <div><h3>A test lab for web apps</h3><p class="when">Python, Playwright, SQLite</p><p>Opens your app in an isolated browser as a visitor from another place. IP location, time zone, language and screen all match one profile, and it checks that nothing gives away the real machine, for example through WebRTC. It's for testing how an app treats people in other countries.</p></div>
+    <div><h3>A flight finder</h3><p class="when">Python, MCP</p><p>Searches flexible dates and several airports. It fetches one-way fares and combines them itself, so a 7 by 7 grid of dates takes 14 searches instead of 49. Results are ranked by price plus the cost of the layovers, and an AI agent can call it over MCP.</p></div>
+    <div><h3><a href="https://github.com/OscarEMoreno/vector-db-api">A small vector database</a></h3><p class="when">Python, FastAPI, Docker. Open code</p><p>Nearest-neighbour search over chunks of documents, with KD-tree, ball tree and linear indexes, metadata filters and storage on disk.</p></div>
+  </div>
+  <p class="sub after">Most of this code is private. I'm happy to show it and talk about how it works.</p>
+</section>
+
+<section id="research" class="wrap">
+  <h2>Research</h2>
+  <article>
+    <div><h3><a href="https://arxiv.org/abs/2606.30650">Qualified educational capacity planning</a></h3><p class="when">2026, arXiv. With Carlos Sanoja</p></div>
+    <div><p>Schools need trained staff, and training takes the same hours their students need today. We built a simulation and compared ways of planning for that. If a new skill can be learned in time, training just in time wins. If it can't, it's better to have trained a few people in advance, and starting late can be worse than not training at all.</p></div>
+  </article>
+  <article>
+    <div><h3><a href="https://doi.org/10.1109/LARS-SBR-WRE48964.2019.00045">Design, modelling, control and simulation of a biomimetic underwater robot</a></h3><p class="when">2019, IEEE LARS. With Carlos Sanoja and Novel Certad</p></div>
+    <div><p>My undergraduate thesis, presented at the Latin American Robotics Symposium in Brazil.</p></div>
+  </article>
+  <article class="study">
+    <div class="full"><h3>How often is a code approval already out of date?</h3><p class="when">2026, my own study</p>
+    <p class="finding"><b id="count">88</b> of these 3,907 pull requests relied on code that changed after somebody approved them.</p></div>
+    <div class="full"><div class="ask"><label for="wait"><output id="wait-out" for="wait">As it happened</output></label><input id="wait" type="range" min="0" max="7" step="1" value="0" aria-describedby="how"></div>
+  <div class="plot" id="plot"><canvas tabindex="0" role="img" aria-label="One square for each pull request of FastMCP, Airflow and Pydantic AI. Red ones relied on code that changed between their approval and their merge. The left and right arrow keys go through the red ones."></canvas></div>
+  <div class="told" id="told" aria-live="polite"><p>Each square is a real pull request. Point at one to see it.</p></div>
+  <details id="how"><summary>How I measured it</summary>
+    <p>I took the pull requests of three busy open source projects that somebody other than the author had approved, up to the 2,000 most recent merged ones in each, on 30 December 2026. For each one I listed the functions it changes and the functions it calls. Then I looked at what other people merged between its last approval and its own merge. If one of those functions had changed or gone, it's red.</p>
+    <p>Red doesn't mean broken. It means the reviewer approved it against code that was no longer there, and nobody was told. The check reads code without running it, and only counts a function when it's sure which one is meant, so it misses some.</p>
+    <p>The slider asks what would happen if every pull request had waited at least that long. It includes changes merged before the work began, so read it as an upper limit.</p>
+  </details></div>
+  </article>
+</section>
+
+<section id="jobs" class="wrap">
+  <h2>Where I've worked</h2>
+  <table class="jobs">
+    <tr><td>2025 to now</td><td>Fintech, Spain</td><td>Senior software engineer. I look after the service that works out each client's risk.</td></tr>
+    <tr><td>2025</td><td>ChiralAI</td><td>AI engineer. A library for working with many language models, a pool of remote workers to run them, and question answering (RAG) over company filings.<span class="tech">Rust, Python, PyO3, gRPC, CI/CD</span></td></tr>
+    <tr><td>2021 to 2024</td><td>PredictVia</td><td>Senior data engineer. Scrapers and pipelines for social media data, models for clustering and classification, and the dashboards on top.<span class="tech">Python, Django, Selenium, React, R, AWS (Lambda, S3, EC2, RDS, EKS)</span></td></tr>
+    <tr><td>2021 to 2022</td><td>Yummy</td><td>Tech lead of the backend team of a delivery app, built as microservices.<span class="tech">Node.js, MongoDB Atlas, AWS ECS</span></td></tr>
+    <tr><td>2020 to 2021</td><td>Crossover</td><td>Led a team of technical support engineers for business software.<span class="tech">DNN, Kayako</span></td></tr>
+    <tr><td>2020 to 2021</td><td>Janway</td><td>Main backend developer of a connected cleaning machine: the firmware, the circuit boards, and the server for monitoring and over-the-air updates.<span class="tech">C++, microcontrollers, PCB design, Node.js</span></td></tr>
+    <tr><td>2019 to 2020</td><td>AIMonkey</td><td>Software engineer. Backends, databases and real-time data processing.<span class="tech">C++, Python, R, PostgreSQL, MySQL, MongoDB, Tableau</span></td></tr>
+    <tr><td>2019 to 2020</td><td>Tecnetos</td><td>Product development engineer. Gas, temperature and humidity sensors, from prototype to a product on sale, and a point-of-sale terminal.<span class="tech">C, C++, FreeRTOS, ESP microcontrollers, Django, Flask</span></td></tr>
+    <tr><td>2018 to 2019</td><td>Alter-Info</td><td>Automation engineer. A test bench that simulates the sensors of a large diesel engine.<span class="tech">LabVIEW FPGA, CompactRIO, Altium Designer</span></td></tr>
+    <tr><td>2017 to 2018</td><td>Ohava</td><td>Data analyst. ETL pipelines and business dashboards.<span class="tech">SQL, Tableau, C++</span></td></tr>
+  </table>
+</section>
+
+<section id="studies" class="wrap">
+  <h2>Studies</h2>
+  <table class="jobs">
+    <tr><td>2025</td><td>Master's degree</td><td>Electronic engineering, Universidad Simón Bolívar, Caracas. Robotics, control and automation. 5.0 out of 5.</td></tr>
+    <tr><td>2019</td><td>Engineering degree</td><td>Electronic engineering, Universidad Simón Bolívar. 4.8 out of 5, summa cum laude.</td></tr>
+    <tr><td>In progress</td><td>Bachelor's degree</td><td>Computer science, University of the People. I already have the associate degree.</td></tr>
+    <tr><td>2020</td><td>Nanodegree</td><td>Data science, Udacity.</td></tr>
+  </table>
+</section>
+</main>
+
+<footer class="wrap"><p>You can reach me on <a href="https://www.linkedin.com/in/oscar-moreno-m">LinkedIn</a>.</p></footer>
+</body>
+</html>
